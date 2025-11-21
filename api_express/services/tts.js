@@ -20,6 +20,11 @@ const LANGUAGE_VOICE_MAP = {
     name: 'hi-IN-Wavenet-A',
     ssmlGender: 'FEMALE'
   },
+  kn: {
+    languageCode: 'kn-IN',
+    name: 'kn-IN-Wavenet-A',
+    ssmlGender: 'FEMALE'
+  },
   bn: {
     languageCode: 'bn-IN',
     name: 'bn-IN-Wavenet-A',

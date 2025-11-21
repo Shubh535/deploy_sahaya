@@ -234,42 +234,42 @@ function generatePersonalizedRecommendations(analysis, userData) {
   const recommendations = [];
   const { moodState, soundNeeds, intensity, keyThemes } = analysis;
 
-  // Enhanced sound library with more options and benefits
+  // Enhanced sound library with more options and benefits - UPDATED WITH WORKING URLs
   const soundLibrary = {
     anxiety: [
-      { name: 'Ocean Waves', url: 'https://cdn.pixabay.com/audio/2022/10/16/audio_12b6b7b7b7.mp3', benefit: 'Reduces cortisol, promotes deep relaxation, masks racing thoughts' },
-      { name: 'Gentle Rain', url: 'https://cdn.pixabay.com/audio/2022/07/26/audio_124bfae5e2.mp3', benefit: 'Natural white noise that calms the nervous system' },
-      { name: 'Binaural Beats Theta', url: 'https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b5b9b.mp3', benefit: '4-8Hz theta waves for deep relaxation and meditation' }
+      { name: 'Ocean Waves', url: 'https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3', benefit: 'Reduces cortisol, promotes deep relaxation, masks racing thoughts' },
+      { name: 'Gentle Rain', url: 'https://cdn.pixabay.com/download/audio/2021/08/04/audio_12b3f47ae3.mp3', benefit: 'Natural white noise that calms the nervous system' },
+      { name: 'Forest Ambience', url: 'https://cdn.pixabay.com/download/audio/2022/03/10/audio_4a06674886.mp3', benefit: 'Nature sounds for anxiety relief and calm' }
     ],
     stress: [
-      { name: 'Forest Ambience', url: 'https://cdn.pixabay.com/audio/2022/07/26/audio_124bfae5e2.mp3', benefit: 'Nature sounds reduce stress hormones and improve mood' },
-      { name: 'Tibetan Singing Bowls', url: 'https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b5b9b.mp3', benefit: 'Ancient healing frequencies for stress relief' },
-      { name: 'Soft Piano', url: 'https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b5b9b.mp3', benefit: 'Melodic tones that soothe the mind and reduce tension' }
+      { name: 'Rain Forest', url: 'https://cdn.pixabay.com/download/audio/2022/03/10/audio_4a06674886.mp3', benefit: 'Nature sounds reduce stress hormones and improve mood' },
+      { name: 'Flowing Stream', url: 'https://cdn.pixabay.com/download/audio/2022/05/13/audio_0b2c848b82.mp3', benefit: 'Peaceful water sounds for stress reduction' },
+      { name: 'Gentle Breeze', url: 'https://cdn.pixabay.com/download/audio/2022/03/20/audio_688ac0e91f.mp3', benefit: 'Calming wind sounds that soothe tension' }
     ],
     focus: [
-      { name: 'Brown Noise', url: 'https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b5b9b.mp3', benefit: 'Deep, rich sound that enhances concentration and blocks distractions' },
-      { name: 'Alpha Waves', url: 'https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b5b9b.mp3', benefit: '8-12Hz alpha waves for relaxed focus and creativity' },
-      { name: 'Coffee Shop Ambience', url: 'https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b5b9b.mp3', benefit: 'Balanced background noise that improves productivity' }
+      { name: 'Brown Noise', url: 'https://cdn.pixabay.com/download/audio/2022/05/11/audio_9fa0852a8b.mp3', benefit: 'Deep, rich sound that enhances concentration and blocks distractions' },
+      { name: 'White Noise', url: 'https://cdn.pixabay.com/download/audio/2022/03/24/audio_4037a6c4f5.mp3', benefit: 'Blocks distractions for better productivity' },
+      { name: 'Café Ambience', url: 'https://cdn.pixabay.com/download/audio/2022/03/15/audio_29a0555529.mp3', benefit: 'Balanced background noise that improves productivity' }
     ],
     sleep: [
-      { name: 'Deep Ocean', url: 'https://cdn.pixabay.com/audio/2022/10/16/audio_12b6b7b7b7.mp3', benefit: 'Promotes delta wave sleep and deep rest' },
-      { name: 'Night Rain', url: 'https://cdn.pixabay.com/audio/2022/07/26/audio_124bfae5e2.mp3', benefit: 'Soothing precipitation sounds for better sleep quality' },
-      { name: 'Whale Songs', url: 'https://cdn.pixabay.com/audio/2022/10/16/audio_12b6b7b7b7.mp3', benefit: 'Low-frequency tones that induce relaxation and sleep' }
+      { name: 'Deep Ocean', url: 'https://cdn.pixabay.com/download/audio/2022/06/07/audio_bb630cc098.mp3', benefit: 'Promotes delta wave sleep and deep rest' },
+      { name: 'Night Rain', url: 'https://cdn.pixabay.com/download/audio/2021/08/04/audio_bb008260d9.mp3', benefit: 'Soothing precipitation sounds for better sleep quality' },
+      { name: 'Soft Thunder', url: 'https://cdn.pixabay.com/download/audio/2022/03/18/audio_1edbf07e2e.mp3', benefit: 'Distant thunder that induces relaxation and sleep' }
     ],
     energy: [
-      { name: 'Upbeat Forest', url: 'https://cdn.pixabay.com/audio/2022/07/26/audio_124bfae5e2.mp3', benefit: 'Natural sounds with gentle stimulation for energy boost' },
-      { name: 'Beta Waves', url: 'https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b5b9b.mp3', benefit: '13-30Hz beta waves for alertness and motivation' },
-      { name: 'Morning Birds', url: 'https://cdn.pixabay.com/audio/2022/07/26/audio_124bfae5e2.mp3', benefit: 'Natural wake-up sounds that boost morning energy' }
+      { name: 'Morning Birds', url: 'https://cdn.pixabay.com/download/audio/2022/05/04/audio_c946ffb21e.mp3', benefit: 'Natural wake-up sounds that boost morning energy' },
+      { name: 'Uplifting Wind', url: 'https://cdn.pixabay.com/download/audio/2022/03/20/audio_688ac0e91f.mp3', benefit: 'Gentle stimulation for energy boost' },
+      { name: 'Upbeat Forest', url: 'https://cdn.pixabay.com/download/audio/2022/03/10/audio_4a06674886.mp3', benefit: 'Natural sounds with gentle stimulation for energy' }
     ],
     depression: [
-      { name: 'Healing Water', url: 'https://cdn.pixabay.com/audio/2022/10/16/audio_12b6b7b7b7.mp3', benefit: 'Flowing water sounds that lift mood and reduce sadness' },
-      { name: 'Sunrise Ambience', url: 'https://cdn.pixabay.com/audio/2022/07/26/audio_124bfae5e2.mp3', benefit: 'Warm, uplifting nature sounds for emotional healing' },
-      { name: '528Hz Love Frequency', url: 'https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b5b9b.mp3', benefit: 'Solfeggio frequency associated with love and emotional healing' }
+      { name: 'Healing Ocean', url: 'https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3', benefit: 'Flowing water sounds that lift mood and reduce sadness' },
+      { name: 'Gentle Rain', url: 'https://cdn.pixabay.com/download/audio/2021/08/04/audio_12b3f47ae3.mp3', benefit: 'Warm, uplifting nature sounds for emotional healing' },
+      { name: 'Forest Birds', url: 'https://cdn.pixabay.com/download/audio/2022/05/04/audio_c946ffb21e.mp3', benefit: 'Birdsong associated with emotional healing and positivity' }
     ],
     creativity: [
-      { name: 'Pink Noise', url: 'https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b5b9b.mp3', benefit: 'Balanced noise that enhances creative thinking' },
-      { name: 'Wind Chimes', url: 'https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b5b9b.mp3', benefit: 'Melodic, random sounds that spark inspiration' },
-      { name: 'Jazz Cafe', url: 'https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b5b9b.mp3', benefit: 'Creative atmosphere sounds for artistic flow' }
+      { name: 'Café Ambience', url: 'https://cdn.pixabay.com/download/audio/2022/03/15/audio_29a0555529.mp3', benefit: 'Creative atmosphere sounds for artistic flow' },
+      { name: 'Flowing Stream', url: 'https://cdn.pixabay.com/download/audio/2022/05/13/audio_0b2c848b82.mp3', benefit: 'Peaceful water sounds that spark inspiration' },
+      { name: 'Forest Ambience', url: 'https://cdn.pixabay.com/download/audio/2022/03/10/audio_4a06674886.mp3', benefit: 'Natural sounds that enhance creative thinking' }
     ]
   };
 
@@ -366,9 +366,9 @@ function getDefaultRecommendations() {
     {
       category: 'getting-started',
       sounds: [
-        { name: 'Ocean Waves', url: 'https://cdn.pixabay.com/audio/2022/10/16/audio_12b6b7b7b7.mp3', benefit: 'Natural calming sound for relaxation' },
-        { name: 'Gentle Rain', url: 'https://cdn.pixabay.com/audio/2022/07/26/audio_124bfae5e2.mp3', benefit: 'Soothing precipitation sounds' },
-        { name: 'Brown Noise', url: 'https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b5b9b.mp3', benefit: 'Deep, rich sound for focus' }
+        { name: 'Ocean Waves', url: 'https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3', benefit: 'Natural calming sound for relaxation' },
+        { name: 'Gentle Rain', url: 'https://cdn.pixabay.com/download/audio/2021/08/04/audio_12b3f47ae3.mp3', benefit: 'Soothing precipitation sounds' },
+        { name: 'Brown Noise', url: 'https://cdn.pixabay.com/download/audio/2022/05/11/audio_9fa0852a8b.mp3', benefit: 'Deep, rich sound for focus' }
       ],
       reason: 'Welcome to Dhwani! These are some popular therapeutic sounds to get you started on your wellness journey.'
     }
@@ -596,20 +596,28 @@ function generateSoundRecommendations(analysis) {
   // Define sound categories with their benefits
   const soundLibrary = {
     stress: [
-      { name: 'Ocean Waves', url: 'https://cdn.pixabay.com/audio/2022/10/16/audio_12b6b7b7b7.mp3', benefit: 'Reduces cortisol and promotes relaxation' },
-      { name: 'Rain Forest', url: 'https://cdn.pixabay.com/audio/2022/07/26/audio_124bfae5e2.mp3', benefit: 'Natural white noise for anxiety relief' },
-      { name: 'Gentle Stream', url: 'https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b5b9b.mp3', benefit: 'Calming water sounds for stress reduction' }
+      { name: 'Ocean Waves', url: 'https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3', benefit: 'Reduces cortisol and promotes deep relaxation' },
+      { name: 'Rain Forest', url: 'https://cdn.pixabay.com/download/audio/2022/03/10/audio_4a06674886.mp3', benefit: 'Natural white noise for anxiety relief and calm' },
+      { name: 'Gentle Rain', url: 'https://cdn.pixabay.com/download/audio/2021/08/04/audio_12b3f47ae3.mp3', benefit: 'Soothing rainfall sounds for stress reduction' }
     ],
     focus: [
-      { name: 'Brown Noise', url: 'https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b5b9b.mp3', benefit: 'Improves concentration and blocks distractions' },
-      { name: 'White Noise', url: 'https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b5b9b.mp3', benefit: 'Enhances focus and productivity' }
+      { name: 'Brown Noise', url: 'https://cdn.pixabay.com/download/audio/2022/05/11/audio_9fa0852a8b.mp3', benefit: 'Deep focus and concentration enhancer' },
+      { name: 'White Noise', url: 'https://cdn.pixabay.com/download/audio/2022/03/24/audio_4037a6c4f5.mp3', benefit: 'Blocks distractions for better productivity' },
+      { name: 'Café Ambience', url: 'https://cdn.pixabay.com/download/audio/2022/03/15/audio_29a0555529.mp3', benefit: 'Background noise for focused work sessions' }
     ],
     energy: [
-      { name: 'Upbeat Forest', url: 'https://cdn.pixabay.com/audio/2022/07/26/audio_124bfae5e2.mp3', benefit: 'Natural energy boost with gentle stimulation' }
+      { name: 'Morning Birds', url: 'https://cdn.pixabay.com/download/audio/2022/05/04/audio_c946ffb21e.mp3', benefit: 'Natural energy boost with birdsong' },
+      { name: 'Uplifting Wind', url: 'https://cdn.pixabay.com/download/audio/2022/03/20/audio_688ac0e91f.mp3', benefit: 'Gentle stimulation for renewed energy' }
     ],
     sleep: [
-      { name: 'Deep Ocean', url: 'https://cdn.pixabay.com/audio/2022/10/16/audio_12b6b7b7b7.mp3', benefit: 'Promotes deep sleep and relaxation' },
-      { name: 'Night Rain', url: 'https://cdn.pixabay.com/audio/2022/07/26/audio_124bfae5e2.mp3', benefit: 'Soothing sounds for better sleep quality' }
+      { name: 'Deep Ocean', url: 'https://cdn.pixabay.com/download/audio/2022/06/07/audio_bb630cc098.mp3', benefit: 'Promotes deep sleep and relaxation' },
+      { name: 'Night Rain', url: 'https://cdn.pixabay.com/download/audio/2021/08/04/audio_bb008260d9.mp3', benefit: 'Gentle rainfall for better sleep quality' },
+      { name: 'Soft Thunder', url: 'https://cdn.pixabay.com/download/audio/2022/03/18/audio_1edbf07e2e.mp3', benefit: 'Distant thunder for peaceful slumber' }
+    ],
+    general: [
+      { name: 'Forest Ambience', url: 'https://cdn.pixabay.com/download/audio/2022/03/10/audio_4a06674886.mp3', benefit: 'Natural sounds for overall wellness' },
+      { name: 'Flowing Stream', url: 'https://cdn.pixabay.com/download/audio/2022/05/13/audio_0b2c848b82.mp3', benefit: 'Peaceful water sounds for relaxation' },
+      { name: 'Gentle Breeze', url: 'https://cdn.pixabay.com/download/audio/2022/03/20/audio_688ac0e91f.mp3', benefit: 'Calming wind sounds for tranquility' }
     ]
   };
 

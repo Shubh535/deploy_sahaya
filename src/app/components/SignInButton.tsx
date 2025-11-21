@@ -24,7 +24,7 @@ export default function SignInButton() {
   if (user) {
     return (
       <button
-        className="px-4 py-2 rounded-full bg-indigo-500 text-white font-semibold shadow hover:bg-indigo-600 transition"
+        className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-medium transition-colors duration-200 shadow-md hover:shadow-lg"
         onClick={handleSignOut}
       >
         Sign Out
@@ -33,7 +33,7 @@ export default function SignInButton() {
   }
   return (
     <button
-      className="px-4 py-2 rounded-full bg-indigo-500 text-white font-semibold shadow hover:bg-indigo-600 transition"
+      className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-medium transition-colors duration-200 shadow-md hover:shadow-lg"
       onClick={handleSignIn}
     >
       Sign In

@@ -60,6 +60,8 @@ type LanguageOption = {
 const FALLBACK_LANGUAGES: LanguageOption[] = [
   { key: "en", label: "English", locale: "en-US" },
   { key: "hi", label: "हिन्दी", locale: "hi-IN" },
+  { key: "kn", label: "ಕನ್ನಡ", locale: "kn-IN" },
+  { key: "bn", label: "বাংলা", locale: "bn-IN" },
 ];
 
 const VOICE_PIPELINE_VERSION = "voice-pipeline-stub.v1";
@@ -404,8 +406,9 @@ export default function MitraChatPage() {
   const [languageOptions, setLanguageOptions] = useState<LanguageOption[]>(FALLBACK_LANGUAGES);
   const [language, setLanguage] = useState<string>(FALLBACK_LANGUAGES[0].key);
   const [includeJournalContext, setIncludeJournalContext] = useState(false);
+  const [menuExpanded, setMenuExpanded] = useState(false);
   const [error, setError] = useState("");
-  const [showAnimation, setShowAnimation] = useState(true);
+  const [showAnimation, setShowAnimation] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [recognition, setRecognition] = useState<SpeechRecognition | null>(null);
   const [emotionalIntensity, setEmotionalIntensity] = useState<number>(0);
@@ -1358,38 +1361,52 @@ export default function MitraChatPage() {
           </button>
         </form>
 
-        {/* Floating Mode Toggle */}
-        <div className="fixed bottom-28 right-4 z-20 flex flex-col gap-3">
-          {MODES.map((m) => (
+        {/* Floating Mode Toggle with Collapsible Menu */}
+        <div className="fixed bottom-50 right-4 z-20 flex flex-col items-end gap-3">
+          {/* Toggle Button - Sleeker Design */}
+          <button
+            onClick={() => setMenuExpanded(!menuExpanded)}
+            className="glass-card px-3 py-2 rounded-full bg-emerald-500/90 hover:bg-emerald-600 text-white shadow-md border border-emerald-600/50 transition-all duration-300 hover:scale-105 backdrop-blur-sm"
+            title={menuExpanded ? "Hide menu" : "Show menu"}
+          >
+            <span className="text-lg font-light">{menuExpanded ? "✖" : "☰"}</span>
+          </button>
+
+          {/* Collapsible Menu */}
+          <div className={`flex flex-col gap-3 max-h-[calc(100vh-16rem)] overflow-y-auto transition-all duration-300 origin-bottom-right ${
+            menuExpanded ? "opacity-100 scale-100" : "opacity-0 scale-0 pointer-events-none"
+          }`}>
+            {MODES.map((m) => (
+              <button
+                key={m.key}
+                onClick={() => setMode(m.key)}
+                className={`glass-card px-4 py-3 flex items-center gap-3 text-sm font-medium transition-colors border-2 ${
+                  mode === m.key
+                  ? "bg-emerald-500 text-white border-emerald-600 shadow-lg"
+                  : "bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-white/30 dark:border-slate-600/50 hover:bg-white/90 dark:hover:bg-slate-800/90"
+              }`}
+              style={{ minWidth: 140 }}
+            >
+                <span className="text-xl">{m.icon}</span>
+                <span>{m.label}</span>
+              </button>
+            ))}
+            
+            {/* Journal Context Toggle */}
             <button
-              key={m.key}
-              onClick={() => setMode(m.key)}
+              onClick={() => setIncludeJournalContext(!includeJournalContext)}
               className={`glass-card px-4 py-3 flex items-center gap-3 text-sm font-medium transition-colors border-2 ${
-                mode === m.key
-                ? "bg-emerald-500 text-white border-emerald-600 shadow-lg"
+                includeJournalContext
+                ? "bg-indigo-500 text-white border-indigo-600 shadow-lg"
                 : "bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-white/30 dark:border-slate-600/50 hover:bg-white/90 dark:hover:bg-slate-800/90"
             }`}
             style={{ minWidth: 140 }}
+            title="Include your recent journal entries in the conversation context"
           >
-              <span className="text-xl">{m.icon}</span>
-              <span>{m.label}</span>
+              <span className="text-xl">📔</span>
+              <span>Journal Memory</span>
             </button>
-          ))}
-          
-          {/* Journal Context Toggle */}
-          <button
-            onClick={() => setIncludeJournalContext(!includeJournalContext)}
-            className={`glass-card px-4 py-3 flex items-center gap-3 text-sm font-medium transition-colors border-2 ${
-              includeJournalContext
-              ? "bg-indigo-500 text-white border-indigo-600 shadow-lg"
-              : "bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border-white/30 dark:border-slate-600/50 hover:bg-white/90 dark:hover:bg-slate-800/90"
-          }`}
-          style={{ minWidth: 140 }}
-          title="Include your recent journal entries in the conversation context"
-        >
-            <span className="text-xl">📔</span>
-            <span>Journal Memory</span>
-          </button>
+          </div>
         </div>
 
         {error && (

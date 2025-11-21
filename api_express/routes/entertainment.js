@@ -47,22 +47,22 @@ router.post('/daily-meme', async (req, res) => {
     }
 
     // 2. Generate meme keywords based on mood using Gemini
-    const moodKeywordsPrompt = `You are an expert at selecting visual imagery that uplifts people's moods. 
+    const moodKeywordsPrompt = `You are an expert at selecting MEME and HUMOROUS images that make people laugh and feel better.
 
 Current user mood: ${userMood}
 
-Generate 5 highly specific, vivid keywords for finding the PERFECT uplifting image on Unsplash that would help someone feeling ${userMood} feel better.
+Generate 5 highly specific, vivid keywords for finding the FUNNIEST, most MEME-WORTHY images that would make someone feeling ${userMood} laugh and cheer up.
 
-GUIDELINES:
-- For "sad" mood: Focus on warm sunlight, cozy scenes, hopeful nature, gentle animals, peaceful landscapes
-- For "anxious" mood: Focus on calm waters, serene forests, peaceful meditation, tranquil sunsets, soothing colors
-- For "angry" mood: Focus on calming nature, ocean waves, zen gardens, peaceful animals, cooling colors
-- For "happy" mood: Focus on vibrant celebrations, joyful moments, bright flowers, playful animals, sunshine
-- For "excited" mood: Focus on adventure scenes, dynamic nature, energetic animals, colorful festivals, mountain peaks
-- For "neutral" mood: Focus on inspiring landscapes, beautiful nature, aesthetic views, artistic photography
+MEME STYLE GUIDELINES - These should be FUNNY, not just uplifting:
+- For "sad" mood: Funny animal fails, wholesome comics, funny relatable situations, silly dogs, funny cats, meme templates
+- For "anxious" mood: Funny anxiety memes, humorous relatability memes, silly funny animals, lighthearted dad jokes images, goofy dogs
+- For "angry" mood: Funny anger rage comics, hilarious animal meltdowns, comedic characters, silly funny moments, laugh track humor
+- For "happy" mood: Funny celebration memes, ridiculous animals, hilarious fails, silly funny expressions, party animals
+- For "excited" mood: Epic funny moments, hilarious action memes, funny sports fails, silly adventures, comedy gold
+- For "neutral" mood: Classic funny memes, viral humor, internet jokes, standalone funny animals, comedic situations
 
-BE SPECIFIC: Instead of "cute animals", say "golden retriever puppies playing" or "sleepy kittens cuddling"
-BE VIVID: Instead of "nature", say "misty mountain sunrise" or "autumn forest path"
+BE VERY SPECIFIC WITH MEME STYLE: Instead of "cute animals", say "cat falling off table funny", "dog face plant fails", "shocked surprised animal expressions"
+USE MEME LANGUAGE: Include words like "meme", "funny", "hilarious", "ridiculous", "epic fails", "laugh", "comedy", "viral", "relatable humor"
 
 Return ONLY 5 keywords as a comma-separated list, nothing else. No explanations.`;
 
@@ -77,7 +77,8 @@ Return ONLY 5 keywords as a comma-separated list, nothing else. No explanations.
     
     console.log('Selected keyword for Unsplash:', randomKeyword);
     
-    const unsplashUrl = `https://api.unsplash.com/photos/random?query=${encodeURIComponent(randomKeyword)}&orientation=landscape&content_filter=high`;
+    // Add parameters to favor funny/humorous content
+    const unsplashUrl = `https://api.unsplash.com/photos/random?query=${encodeURIComponent(randomKeyword)}&orientation=landscape&content_filter=high&w=1600&h=900`;
     console.log('Fetching from Unsplash...');
     
     let memeImage;
@@ -126,11 +127,11 @@ Return ONLY 5 keywords as a comma-separated list, nothing else. No explanations.
     } catch (unsplashError) {
       console.error('Unsplash error, using fallback:', unsplashError.message);
       
-      // Fallback to a curated positive image
+      // Fallback to a funny meme image
       memeImage = {
         id: 'fallback-' + Date.now(),
-        imageUrl: 'https://images.unsplash.com/photo-1518791841217-8f162f1e1131',
-        description: 'A cute cat looking happy',
+        imageUrl: 'https://images.unsplash.com/photo-1574158622682-e40e69881006', // Funny dog
+        description: 'A hilarious dog with a funny expression',
         photographer: 'Unsplash',
         photographerUrl: 'https://unsplash.com'
       };

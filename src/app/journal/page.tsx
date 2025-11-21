@@ -151,23 +151,6 @@ export default function JournalPage() {
                   </button>
                 ))}
               </div>
-
-              <div className="text-center mt-8">
-                <div className="flex gap-4 justify-center">
-                  <button
-                    onClick={() => setPhase('mood')}
-                    className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg transition-colors"
-                  >
-                    😊 Track Mood
-                  </button>
-                  <button
-                    onClick={() => setPhase('dashboard')}
-                    className="bg-slate-600 hover:bg-slate-700 text-white px-6 py-3 rounded-lg transition-colors"
-                  >
-                    📊 View My Dashboard
-                  </button>
-                </div>
-              </div>
             </div>
           )}
 

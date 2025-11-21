@@ -35,19 +35,21 @@ export default function ProgressiveMuscleRelaxation() {
       window.speechSynthesis.cancel();
       
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = 0.85; // Slower, calming pace
+      utterance.rate = 1.5; // Slower, calming pace
       utterance.pitch = 1.0;
       utterance.volume = 1.0;
+      utterance.lang = 'en-US'; // Force English language
       
-      // Try to find a calm voice
+      // Try to find an English voice (US or UK)
       const voices = window.speechSynthesis.getVoices();
-      const preferredVoice = voices.find(v => 
-        v.name.includes('Female') || 
-        v.name.includes('Natural') || 
-        v.name.includes('Samantha')
-      );
-      if (preferredVoice) {
-        utterance.voice = preferredVoice;
+      const englishVoice = voices.find(v => 
+        (v.lang === 'en-US' || v.lang === 'en-GB') && 
+        (v.name.includes('Female') || v.name.includes('Zira') || v.name.includes('David'))
+      ) || voices.find(v => v.lang === 'en-US' || v.lang === 'en-GB');
+      
+      if (englishVoice) {
+        utterance.voice = englishVoice;
+        console.log('Using voice:', englishVoice.name, englishVoice.lang);
       }
       
       utteranceRef.current = utterance;
@@ -59,7 +61,7 @@ export default function ProgressiveMuscleRelaxation() {
     setIsActive(true);
     setCurrentIndex(0);
     setPhase('intro');
-    setTimeLeft(5);
+    setTimeLeft(10);
     speak('Welcome to Progressive Muscle Relaxation. Find a comfortable position. We will work through eight muscle groups, tensing and releasing each one. Let\'s begin.');
   };
 
@@ -82,15 +84,15 @@ export default function ProgressiveMuscleRelaxation() {
           if (phase === 'intro') {
             setPhase('tense');
             speak(`Now, ${currentGroup.name}. ${currentGroup.instruction.split('.')[0]}.`);
-            return 5; // 5 seconds to tense
+            return 8; // 8 seconds to tense
           } else if (phase === 'tense') {
             setPhase('release');
             speak('Release. Feel the tension flowing away.');
-            return 5; // 5 seconds to release
+            return 8; // 8 seconds to release
           } else if (phase === 'release') {
             setPhase('rest');
             speak('Notice the difference between tension and relaxation.');
-            return 3; // 3 seconds to rest
+            return 5; // 5 seconds to rest
           } else if (phase === 'rest') {
             // Move to next muscle group
             if (currentIndex < MUSCLE_GROUPS.length - 1) {
@@ -98,7 +100,7 @@ export default function ProgressiveMuscleRelaxation() {
               setPhase('tense');
               const nextGroup = MUSCLE_GROUPS[currentIndex + 1];
               speak(`Next, ${nextGroup.name}. ${nextGroup.instruction.split('.')[0]}.`);
-              return 5;
+              return 8;
             } else {
               // Session complete
               setPhase('complete');
@@ -118,7 +120,21 @@ export default function ProgressiveMuscleRelaxation() {
   // Load voices on component mount
   useEffect(() => {
     if ('speechSynthesis' in window) {
+      // Load voices immediately
       window.speechSynthesis.getVoices();
+      
+      // Also listen for voices changed event (some browsers load voices async)
+      const loadVoices = () => {
+        const voices = window.speechSynthesis.getVoices();
+        console.log('Available voices:', voices.map(v => `${v.name} (${v.lang})`));
+      };
+      
+      window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
+      loadVoices();
+      
+      return () => {
+        window.speechSynthesis.removeEventListener('voiceschanged', loadVoices);
+      };
     }
   }, []);
 
@@ -135,7 +151,7 @@ export default function ProgressiveMuscleRelaxation() {
       {!isActive && phase !== 'complete' ? (
         <div className="text-center space-y-4 w-full max-w-md">
           <p className="text-sm text-slate-600">
-            This 10-minute guided session will help you systematically tense and release 
+            This 12-minute guided session will help you systematically tense and release 
             each muscle group, promoting deep physical and mental relaxation.
           </p>
           <div className="flex flex-col gap-2 text-xs text-slate-500 bg-white/60 p-4 rounded-lg">
@@ -153,14 +169,14 @@ export default function ProgressiveMuscleRelaxation() {
             </div>
             <div className="flex items-start gap-2">
               <span>✓</span>
-              <span>Tense for 5 seconds, then release for 5 seconds</span>
+              <span>Tense for 8 seconds, then release for 8 seconds</span>
             </div>
           </div>
           <button
             onClick={startSession}
             className="w-full px-6 py-3 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold shadow-lg hover:shadow-xl transition-all hover:scale-105"
           >
-            Start 10-Minute Session
+            Start 12-Minute Session
           </button>
         </div>
       ) : phase === 'complete' ? (

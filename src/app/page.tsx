@@ -99,8 +99,8 @@ export default function Home() {
           {/* Leaf emoji above the name */}
           <div className='text-5xl mb-4'>🌿</div>
           
-          <h1 className='text-6xl sm:text-7xl mb-4 text-slate-800 dark:text-slate-100 tracking-wide' style={{ fontFamily: '"Times New Roman", Times, serif' }}>
-            <span className='inline-block min-w-[200px] text-left'>
+          <h1 className='text-6xl sm:text-7xl mb-4 text-slate-800 dark:text-slate-100 tracking-wide flex justify-center' style={{ fontFamily: '"Times New Roman", Times, serif' }}>
+            <span className='inline-block min-w-[200px] text-center'>
               {displayedText}
               <span className={`inline-block w-0.5 h-16 bg-emerald-600 ml-1 align-middle ${showCursor ? 'opacity-100' : 'opacity-0'}`} />
             </span>
@@ -115,27 +115,16 @@ export default function Home() {
             Your gentle space for mental wellness. Find peace, build resilience, and grow mindfully.
           </p>
 
-          <div className='flex justify-center gap-4 mb-8'>
+          <div className='flex flex-col items-center justify-center gap-4 mb-8'>
             {loading ? (
               <div className='flex items-center gap-3 text-emerald-600'>
                 <div className='w-5 h-5 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin' />
                 <span className='font-medium'>Loading...</span>
               </div>
             ) : user ? (
-              <div className='flex flex-col sm:flex-row items-center gap-4'>
-                <span className='text-emerald-600 dark:text-emerald-400 font-medium text-lg'>
-                  Welcome back, {user.displayName || 'friend'}
-                </span>
-                <button
-                  className='btn-outline'
-                  onClick={() => {
-                    if (typeof window === 'undefined') return;
-                    signOut(getAuth());
-                  }}
-                >
-                  Sign Out
-                </button>
-              </div>
+              <span className='text-emerald-600 dark:text-emerald-400 font-medium text-lg'>
+                Welcome back, {user.displayName || 'friend'}
+              </span>
             ) : (
               <Link href='/login' className='btn-primary'>
                 Begin Your Journey
@@ -183,7 +172,7 @@ export default function Home() {
           </Link>
           <Link href='/journal' className='btn-feature'>
             <span className='text-2xl mb-1'>📖</span>
-            <span className='text-xs'>Journal</span>
+            <span className='text-xs'>Retrospection</span>
             <span className='text-[10px] opacity-75'>Reflections</span>
           </Link>
         </nav>

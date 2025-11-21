@@ -109,7 +109,7 @@ function SoundscapePlayer() {
     <div className="flex flex-col gap-4 bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl p-6 shadow-lg border border-purple-100 animate-fadein mt-6">
       <div className="flex items-center justify-between">
         <div>
-          <div className="text-xl font-bold text-purple-700 mb-1">🎵 AI-Powered Soundscapes</div>
+          <div className="text-xl font-bold text-purple-700 mb-1">🎵 Soundscapes</div>
           <div className="text-sm text-gray-600">Personalized therapeutic sounds based on your wellness data</div>
         </div>
         <button
@@ -125,12 +125,6 @@ function SoundscapePlayer() {
         <div className="text-center py-8 text-gray-500">
           <div className="animate-spin text-4xl mb-2">🎵</div>
           Loading personalized soundscapes...
-        </div>
-      )}
-
-      {error && (
-        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-sm text-yellow-800">
-          ⚠️ Using default sounds (AI recommendations temporarily unavailable)
         </div>
       )}
 

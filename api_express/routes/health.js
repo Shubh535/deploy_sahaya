@@ -521,7 +521,7 @@ router.post('/chat', authMiddleware, async (req, res) => {
 - Mood: ${latestData.mood || 'N/A'}
 - Activity: ${latestData.activityLevel || 'N/A'}`;
     
-    const prompt = `You are Sahay Sense, an empathetic wellness companion for students. Answer the student's question with warmth and actionable advice.
+    const prompt = `You are Sahay Sense, an empathetic wellness companion for students. Answer the student's question with warmth and actionable advice of length 80 t0 100 words.
 
 Student context:
 ${contextInfo}
@@ -530,10 +530,13 @@ Student asks: "${message}"
 
 Guidelines:
 - Be conversational and supportive (like a caring friend)
-- Keep responses concise (2-4 sentences max)
-- Ground advice in wellness research when possible
-- Suggest practical, implementable actions
+- Provide moderately detailed responses (3-5 paragraphs)
+- Include brief explanations of why things work
+- Provide 2-3 practical, actionable suggestions
+- Use examples when helpful to illustrate points
+- Ground advice in wellness research when relevant
 - Use emojis sparingly for warmth
+- Structure with clear bullet points or numbered lists when appropriate
 
 Provide a direct, helpful response (no JSON, just natural text):`;
 
